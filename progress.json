@@ -1,0 +1,30 @@
+{
+  "xp": 40,
+  "best_streak": 2,
+  "stats": {
+    "die Unterkunft": {
+      "right": 0,
+      "wrong": 1
+    },
+    "ausfüllen": {
+      "right": 1,
+      "wrong": 0
+    },
+    "sogar": {
+      "right": 1,
+      "wrong": 0
+    },
+    "empfehlen": {
+      "right": 0,
+      "wrong": 1
+    },
+    "ziemlich": {
+      "right": 1,
+      "wrong": 0
+    },
+    "der Lebenslauf": {
+      "right": 1,
+      "wrong": 0
+    }
+  }
+}

@@ -1,0 +1,430 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Wort Quest — IBM Bob Project Documentation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#fff;color:#1f2328;font-size:14px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:2.5rem 2rem 4rem}
+
+.cover{background:#0d0d2b;border-radius:16px;padding:2.5rem 2rem 2rem;text-align:center;margin-bottom:2.5rem}
+.cover-title{font-size:2.4rem;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#00f5ff,#ff2d78,#ffe600);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover-sub{color:#9090cc;font-size:.88rem;letter-spacing:2px;margin-top:.3rem}
+.cover-meta{margin-top:1.2rem;display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+.pill{background:#1a1a40;border:1px solid #2e2e6e;border-radius:20px;padding:.25rem .9rem;color:#e8e8ff;font-size:.78rem}
+.pill span{color:#00f5ff;font-weight:700}
+
+h1{font-size:1.5rem;font-weight:800;color:#1f2328;border-bottom:2px solid #3b82d4;padding-bottom:.35rem;margin:2rem 0 .8rem}
+h2{font-size:1.05rem;font-weight:700;color:#3b82d4;margin:1.4rem 0 .45rem}
+h3{font-size:.93rem;font-weight:700;color:#57606a;margin:1rem 0 .3rem}
+p{margin-bottom:.65rem}
+ul,ol{margin:.35rem 0 .75rem 1.4rem}
+li{margin-bottom:.22rem}
+code{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:4px;padding:.1rem .32rem;font-family:"Consolas","Fira Mono",monospace;font-size:.82em;color:#c0392b}
+pre{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:.85rem 1rem;overflow-x:auto;margin:.55rem 0 .85rem}
+pre code{background:none;border:none;padding:0;color:#1f2328;font-size:.83em}
+
+.callout{border-left:3px solid #3b82d4;background:#f0f6ff;border-radius:0 8px 8px 0;padding:.55rem .9rem;margin:.65rem 0;font-size:.87rem}
+.callout.green{border-color:#00cc55;background:#f0fff5}
+.callout.yellow{border-color:#ccaa00;background:#fffdf0}
+
+table{width:100%;border-collapse:collapse;margin:.65rem 0 .95rem;font-size:.84rem}
+th{background:#f7f8fa;border:1px solid #e5e7eb;padding:.42rem .68rem;text-align:left;font-weight:700;color:#57606a}
+td{border:1px solid #e5e7eb;padding:.38rem .68rem;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+
+.badge{display:inline-block;border-radius:12px;padding:.12rem .5rem;font-size:.7rem;font-weight:700;margin-right:.25rem}
+.badge-blue{background:#dbeafe;color:#1d4ed8}
+.badge-green{background:#dcfce7;color:#15803d}
+.badge-red{background:#fce7f3;color:#9d174d}
+.badge-purple{background:#ede9fe;color:#6d28d9}
+.badge-yellow{background:#fef9c3;color:#854d0e}
+
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:1rem 0}
+.fbox{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:.45rem 1rem;font-size:.82rem;text-align:center;min-width:210px;font-weight:600}
+.fbox.blue{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
+.fbox.green{background:#dcfce7;border-color:#86efac;color:#15803d}
+.fbox.dark{background:#0d0d2b;border-color:#2e2e6e;color:#e8e8ff}
+.fbox.yellow{background:#fef9c3;border-color:#fde047;color:#854d0e}
+.fbox.red{background:#fce7f3;border-color:#f9a8d4;color:#9d174d}
+.farr{color:#57606a;font-size:1rem;line-height:1;padding:.12rem 0}
+.frow{display:flex;gap:.6rem;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:.35rem 0}
+
+/* screen mock */
+.screen{background:#0d0d2b;border-radius:12px;padding:1.1rem 1.3rem;margin:.75rem 0;font-family:"Consolas","Fira Mono",monospace;font-size:.78rem;color:#9090cc;line-height:1.75;border:1px solid #1a1a40}
+.sc-title{color:#ffe600;font-weight:700;font-size:.95rem;text-align:center;letter-spacing:2px;margin-bottom:.5rem}
+.sc-prog{background:#1a1a40;border-radius:6px;height:7px;overflow:hidden;margin:.35rem 0}
+.sc-fill{height:7px;border-radius:6px;background:linear-gradient(90deg,#00f5ff,#ff2d78)}
+.sc-card{background:#12123a;border:1px solid #00f5ff;border-radius:10px;padding:.75rem 1rem;text-align:center;margin:.45rem 0}
+.sc-de{font-size:1.3rem;font-weight:900;color:#fff}
+.sc-en{font-size:.95rem;font-weight:700;color:#00f5ff;margin-top:.25rem}
+.sc-ex{font-style:italic;color:#7070bb;font-size:.72rem;margin-top:.18rem}
+.sc-hint{color:#4444aa;font-size:.8rem}
+.sc-btn-row{display:flex;gap:.4rem;margin-top:.45rem}
+.sc-btn{flex:1;background:#1a3aff;color:#fff;text-align:center;border-radius:20px;padding:.23rem .4rem;font-size:.7rem;font-weight:700}
+.sc-btn.g{background:#00cc55}.sc-btn.r{background:#ff2d78}
+
+hr{border:none;border-top:1px solid #e5e7eb;margin:1.8rem 0}
+.footer{text-align:center;color:#57606a;font-size:.72rem;border-top:1px solid #e5e7eb;padding-top:.9rem;margin-top:2.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<div class="cover">
+  <div class="cover-title">🎮 WORT QUEST</div>
+  <div class="cover-sub">GERMAN VOCABULARY TRAINER — IBM BOB PROJECT</div>
+  <div class="cover-meta">
+    <div class="pill">Tool: <span>IBM Bob</span></div>
+    <div class="pill">Language: <span>Python 3</span></div>
+    <div class="pill">Framework: <span>Streamlit</span></div>
+    <div class="pill">Words: <span>28 built-in</span></div>
+    <div class="pill">Version: <span>Simple (single-session)</span></div>
+    <div class="pill">Date: <span>December 2026</span></div>
+  </div>
+</div>
+
+
+<h1>1. Project Overview</h1>
+<p>
+  <strong>Wort Quest</strong> is a German vocabulary flashcard trainer built as a single-file
+  Python web application using the <strong>Streamlit</strong> framework. The project was designed
+  and generated with <strong>IBM Bob</strong>, IBM's AI-powered software engineering assistant.
+</p>
+<p>
+  The app shows German words on a flashcard, lets you reveal the answer, scores each card as
+  "knew it" or "didn't know", and at the end of each round displays your score and lets you
+  practise only the words you missed.
+</p>
+<div class="callout green">
+  <strong>Key achievement:</strong> A fully working, clean, single-file web app was produced
+  through natural-language conversation with IBM Bob — zero manual code writing required.
+</div>
+
+<h2>What the app does</h2>
+<ul>
+  <li>Shuffles 28 German A2/B1 vocabulary words into a fresh deck each round</li>
+  <li>Shows the German word with colour-coded article (<span style="color:#1d4ed8;font-weight:700">der</span> = blue · <span style="color:#9d174d;font-weight:700">die</span> = red · <span style="color:#15803d;font-weight:700">das</span> = green)</li>
+  <li>Reveals the English meaning and an example sentence on demand</li>
+  <li>Tracks your score and collects missed words as you go</li>
+  <li>End-of-round screen: score + missed word list + "Practise missed words" button</li>
+  <li>No login, no database, no install beyond <code>pip install streamlit</code></li>
+</ul>
+
+
+<h1>2. File Structure</h1>
+<pre><code>german-flashcards/
+├── app.py           ← entire application (99 lines)
+├── requirements.txt ← pip dependency: streamlit ≥ 1.32.0
+└── EXPLANATION.md   ← beginner guide, test steps, decisions</code></pre>
+
+<table>
+  <tr><th>File</th><th>Purpose</th><th>Auto-created?</th></tr>
+  <tr><td><code>app.py</code></td><td>All logic, word data, UI rendering</td><td>No — ships with project</td></tr>
+  <tr><td><code>requirements.txt</code></td><td>Single dependency: <code>streamlit&gt;=1.32.0</code></td><td>No — ships with project</td></tr>
+  <tr><td><code>EXPLANATION.md</code></td><td>Beginner documentation, test steps, decisions</td><td>No — ships with project</td></tr>
+</table>
+
+<div class="callout yellow">
+  This is a <strong>single-session</strong> version. Progress resets when you close the tab.
+  No <code>words.json</code> or <code>progress.json</code> are created.
+</div>
+
+
+<h1>3. Technology Stack</h1>
+<table>
+  <tr><th>Component</th><th>Technology</th><th>Version</th><th>Role</th></tr>
+  <tr><td>Language</td><td>Python</td><td>3.8+</td><td>All application logic</td></tr>
+  <tr><td>UI framework</td><td>Streamlit</td><td>≥ 1.32.0</td><td>Web UI, state, widgets, progress bar, containers</td></tr>
+  <tr><td>Stdlib</td><td><code>random</code></td><td>Built-in</td><td>Deck shuffling</td></tr>
+  <tr><td>AI assistant</td><td>IBM Bob</td><td>—</td><td>Generated all code and documentation</td></tr>
+</table>
+
+
+<h1>4. Architecture</h1>
+
+<h2>Execution model</h2>
+<p>
+  Streamlit uses a <strong>re-run model</strong>: every time the user clicks a button, the entire
+  <code>app.py</code> script re-executes from line 1. All mutable state lives in
+  <code>st.session_state</code> (aliased as <code>ss</code>) — a server-side dictionary that
+  persists across re-runs for the lifetime of the browser tab.
+</p>
+
+<h2>Layered structure of app.py</h2>
+<table>
+  <tr><th>Layer</th><th>Items</th><th>Responsibility</th></tr>
+  <tr><td><span class="badge badge-purple">Config / Data</span></td><td><code>WORDS</code>, <code>COLOURS</code></td><td>28 vocabulary tuples; article-to-colour map</td></tr>
+  <tr><td><span class="badge badge-blue">Helpers</span></td><td><code>start_round</code>, <code>answer</code>, <code>german</code></td><td>Shuffle deck, record answer, format word with coloured article</td></tr>
+  <tr><td><span class="badge badge-yellow">State init</span></td><td><code>if "deck" not in ss</code></td><td>Runs once per tab; initialises all session state keys</td></tr>
+  <tr><td><span class="badge badge-green">UI — End screen</span></td><td>lines 74–82</td><td>Score, missed words list, restart buttons + <code>st.stop()</code></td></tr>
+  <tr><td><span class="badge badge-red">UI — Card</span></td><td>lines 85–99</td><td>Progress bar, German word card, reveal button, score buttons</td></tr>
+</table>
+
+<h2>Data flow</h2>
+<div class="flow">
+  <div class="fbox dark">Browser opens http://localhost:8501</div>
+  <div class="farr">↓</div>
+  <div class="fbox blue">Streamlit runs app.py top-to-bottom</div>
+  <div class="farr">↓</div>
+  <div class="fbox yellow">"deck" not in ss? → start_round(WORDS)<br />shuffle · ss.i=0 · ss.right=0 · ss.missed=[]</div>
+  <div class="farr">↓</div>
+  <div class="fbox blue">Render title + progress bar + German word card</div>
+  <div class="farr">↓  User clicks "Show answer"  ↓</div>
+  <div class="fbox blue">ss.show = True → re-run → English + example appear</div>
+  <div class="farr">↓  User clicks score button  ↓</div>
+  <div class="frow">
+    <div>
+      <div class="fbox green">answer(True)<br />ss.right += 1<br />ss.i += 1 · ss.show = False</div>
+    </div>
+    <div>
+      <div class="fbox red">answer(False)<br />ss.missed.append(word)<br />ss.i += 1 · ss.show = False</div>
+    </div>
+  </div>
+  <div class="farr">↓  ss.i ≥ len(ss.deck)  ↓</div>
+  <div class="fbox yellow">End-of-round screen<br />Score · missed list · restart buttons · st.stop()</div>
+</div>
+
+<h2>Session state keys</h2>
+<table>
+  <tr><th>Key</th><th>Type</th><th>Default</th><th>Updated by</th></tr>
+  <tr><td><code>ss.deck</code></td><td>list of tuples</td><td>shuffled WORDS</td><td><code>start_round()</code></td></tr>
+  <tr><td><code>ss.i</code></td><td>int</td><td>0</td><td><code>answer()</code></td></tr>
+  <tr><td><code>ss.show</code></td><td>bool</td><td>False</td><td>Show-answer button, <code>answer()</code></td></tr>
+  <tr><td><code>ss.right</code></td><td>int</td><td>0</td><td><code>answer(True)</code></td></tr>
+  <tr><td><code>ss.missed</code></td><td>list of tuples</td><td>[]</td><td><code>answer(False)</code></td></tr>
+</table>
+
+
+<h1>5. Word Data</h1>
+<p>
+  Words are stored as a plain Python list of 4-tuples:
+  <code>(article, german, english, example_sentence)</code>.
+  Verbs and adjectives use <code>""</code> for the article field.
+</p>
+<table>
+  <tr><th>Type</th><th>Count</th><th>Article</th><th>Examples</th></tr>
+  <tr><td>Nouns (die)</td><td>10</td><td>die 🔴</td><td>Erfahrung, Bewerbung, Miete, Meinung…</td></tr>
+  <tr><td>Nouns (der)</td><td>6</td><td>der 🔵</td><td>Lebenslauf, Termin, Vertrag, Vorteil…</td></tr>
+  <tr><td>Verbs</td><td>6</td><td>—</td><td>sich entscheiden, vorschlagen, empfehlen…</td></tr>
+  <tr><td>Adjectives / adverbs</td><td>6</td><td>—</td><td>zuverlässig, pünktlich, trotzdem, leider…</td></tr>
+  <tr><td><strong>Total</strong></td><td><strong>28</strong></td><td></td><td></td></tr>
+</table>
+
+
+<h1>6. Application Workflow</h1>
+<pre><code>App starts
+  └─► start_round(WORDS): shuffle → ss.deck, ss.i=0, ss.right=0, ss.missed=[]
+
+For each card  (ss.i &lt; len(ss.deck)):
+  Show: German word · progress bar · "Show answer" button
+  Click "Show answer"  → ss.show = True → re-run
+  Show: English meaning + example sentence
+  Click "✅ I knew it"  → answer(True)  → ss.right++, ss.i++, ss.show=False
+  Click "❌ I didn't"   → answer(False) → ss.missed.append(word), ss.i++
+
+ss.i &gt;= len(ss.deck)  →  End-of-round screen:
+  "Done! You knew X / 28 words."
+  List of missed words (article · german — english)
+  [Practise missed words] → start_round(ss.missed) → shorter retry round
+  [Start again]           → start_round(WORDS)      → fresh full round
+  st.stop() prevents card-rendering code from running</code></pre>
+
+
+<h1>7. UI Screens</h1>
+
+<div class="screen">
+  <div class="sc-title">🎮 Wort Quest</div>
+  <div style="font-size:.68rem;color:#5555aa;text-align:center;margin-bottom:.4rem">Card 3 / 28 · ✅ 2</div>
+  <div class="sc-prog"><div class="sc-fill" style="width:11%"></div></div>
+
+  <div style="margin-bottom:.9rem">
+    <div style="font-size:.68rem;color:#9090cc;text-align:center;margin-bottom:.25rem">Before "Show answer"</div>
+    <div class="sc-card">
+      <div class="sc-de"><span style="color:#ff6b9d;font-weight:900">die</span> Verspätung</div>
+      <div class="sc-hint">— click Show answer —</div>
+    </div>
+    <div class="sc-btn-row">
+      <div class="sc-btn">👁 Show answer</div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:.68rem;color:#9090cc;text-align:center;margin-bottom:.25rem">After "Show answer"</div>
+    <div class="sc-card">
+      <div class="sc-de"><span style="color:#ff6b9d;font-weight:900">die</span> Verspätung</div>
+      <div class="sc-en">delay</div>
+      <div class="sc-ex">„Der Zug hat zehn Minuten Verspätung."</div>
+    </div>
+    <div class="sc-btn-row">
+      <div class="sc-btn g">✅ I knew it</div>
+      <div class="sc-btn r">❌ I didn't</div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" style="margin-top:.6rem">
+  <div class="sc-title" style="color:#4ade80">Done! You knew 22 / 28 words.</div>
+  <div style="margin:.4rem 0;color:#e8e8ff;font-size:.82rem;font-weight:700">Words to practise:</div>
+  <div style="color:#9090cc;font-size:.78rem">• die Verspätung — delay</div>
+  <div style="color:#9090cc;font-size:.78rem">•  sich entscheiden — to decide</div>
+  <div style="color:#9090cc;font-size:.78rem">•  obwohl — although</div>
+  <div style="color:#9090cc;font-size:.78rem">• der Antrag — application (form)</div>
+  <div style="color:#9090cc;font-size:.78rem">•  deshalb — that's why</div>
+  <div style="color:#9090cc;font-size:.78rem">• die Nebenkosten — utilities / extra costs</div>
+  <div class="sc-btn-row" style="margin-top:.6rem">
+    <div class="sc-btn">Practise missed words</div>
+    <div class="sc-btn">Start again</div>
+  </div>
+</div>
+
+
+<h1>8. Setup &amp; Run Instructions</h1>
+
+<h2>Prerequisites</h2>
+<ul>
+  <li>Python 3.8 or newer (<code>python --version</code> to check)</li>
+  <li>pip (bundled with Python 3)</li>
+  <li>A terminal / command prompt</li>
+  <li>A modern browser (Chrome, Firefox, Edge)</li>
+</ul>
+
+<h2>Step-by-step</h2>
+<ol>
+  <li>Unzip / copy the project folder to any location</li>
+  <li>Open a terminal and navigate to the folder:
+    <pre><code>cd "C:\path\to\german-flashcards"</code></pre>
+  </li>
+  <li>Install Streamlit (once only):
+    <pre><code>pip install -r requirements.txt</code></pre>
+  </li>
+  <li>Run the app:
+    <pre><code>streamlit run app.py</code></pre>
+  </li>
+  <li>Open <code>http://localhost:8501</code> in your browser.</li>
+  <li>Press <strong>Ctrl + C</strong> to stop.</li>
+</ol>
+
+<div class="callout green">
+  The app auto-reloads whenever you save <code>app.py</code>. No restart needed during development.
+</div>
+
+
+<h1>9. Test Plan — 6 Steps</h1>
+<table>
+  <tr><th>#</th><th>Feature</th><th>Steps</th><th>Expected result</th></tr>
+  <tr>
+    <td>1</td><td>App loads</td>
+    <td>Open <code>http://localhost:8501</code></td>
+    <td>Title "🎮 Wort Quest" visible; German word shown with colour-coded article; progress bar at start</td>
+  </tr>
+  <tr>
+    <td>2</td><td>Show answer</td>
+    <td>Click <strong>👁 Show answer</strong></td>
+    <td>English meaning appears; example sentence shows below; two score buttons appear</td>
+  </tr>
+  <tr>
+    <td>3</td><td>Correct score</td>
+    <td>Click <strong>✅ I knew it</strong></td>
+    <td>Card advances; ✅ count in progress bar increases by 1</td>
+  </tr>
+  <tr>
+    <td>4</td><td>Wrong score</td>
+    <td>Click <strong>❌ I didn't</strong></td>
+    <td>Card advances; ✅ count stays the same</td>
+  </tr>
+  <tr>
+    <td>5</td><td>End-of-round</td>
+    <td>Work through all 28 cards with some marked wrong</td>
+    <td>"Done! You knew X / 28" shown; missed words listed; both restart buttons visible</td>
+  </tr>
+  <tr>
+    <td>6</td><td>Retry missed</td>
+    <td>Click <strong>Practise missed words</strong>, then <strong>Start again</strong></td>
+    <td>Shorter deck with only missed words; then full 28-word deck restarts</td>
+  </tr>
+</table>
+
+
+<h1>10. Code Walkthrough (99 lines)</h1>
+<table>
+  <tr><th>Lines</th><th>Section</th><th>What it does</th></tr>
+  <tr><td>1–6</td><td>Imports</td><td><code>import random</code> for shuffling; <code>import streamlit as st</code> for UI</td></tr>
+  <tr><td>8–38</td><td><code>WORDS</code></td><td>28 tuples: <code>(article, german, english, example)</code></td></tr>
+  <tr><td>40</td><td><code>COLOURS</code></td><td>Maps <code>"der"→"blue"</code>, <code>"die"→"red"</code>, <code>"das"→"green"</code></td></tr>
+  <tr><td>42–43</td><td>Page config</td><td>Sets browser tab title/icon; aliases <code>st.session_state</code> as <code>ss</code></td></tr>
+  <tr><td>46–50</td><td><code>start_round(words)</code></td><td>Shuffles words into <code>ss.deck</code>; resets index, score, missed list</td></tr>
+  <tr><td>53–60</td><td><code>answer(correct)</code></td><td>Increments score or appends to missed; advances index; hides answer</td></tr>
+  <tr><td>63–65</td><td><code>german(w)</code></td><td>Returns Markdown string with coloured article using Streamlit's <code>:colour[text]</code> syntax</td></tr>
+  <tr><td>68–69</td><td>State init</td><td>Calls <code>start_round</code> once per tab (guard: <code>if "deck" not in ss</code>)</td></tr>
+  <tr><td>71</td><td>Title</td><td><code>st.title("🎮 Wort Quest")</code></td></tr>
+  <tr><td>74–82</td><td>End-of-round screen</td><td>Score, missed list, two buttons; <code>st.stop()</code> prevents card code from running</td></tr>
+  <tr><td>85–92</td><td>Card rendering</td><td>Progress bar, bordered container with German word; reveals English + example when <code>ss.show</code> is True</td></tr>
+  <tr><td>94–99</td><td>Buttons</td><td>Show-answer button (pre-reveal) or two score buttons in columns (post-reveal)</td></tr>
+</table>
+
+
+<h1>11. Technical Decisions</h1>
+<table>
+  <tr><th>Decision</th><th>Choice</th><th>Reason</th></tr>
+  <tr><td>Framework</td><td>Streamlit</td><td>Pure Python; no HTML/JS boilerplate; re-run model maps naturally to flashcard state; instant dev server</td></tr>
+  <tr><td>Single file</td><td><code>app.py</code></td><td>Simple to hand in, zip, run, and understand; no module imports needed</td></tr>
+  <tr><td>Word storage</td><td>Python tuples in-memory</td><td>Read-only data; no disk I/O needed; tuples are concise for a fixed 4-field structure</td></tr>
+  <tr><td>No persistence</td><td>Single-session only</td><td>Keeps the app simple; appropriate for a quick drill tool; no JSON files to manage</td></tr>
+  <tr><td>State</td><td><code>st.session_state</code></td><td>Framework-native; no extra libraries; correct semantics for Streamlit's re-run model</td></tr>
+  <tr><td><code>st.stop()</code></td><td>After end-of-round screen</td><td>Prevents card-rendering code from running when <code>ss.i ≥ len(ss.deck)</code> — avoids index error</td></tr>
+  <tr><td>Article colours</td><td>der=blue, die=red, das=green</td><td>Standard mnemonic in German learning; built into Streamlit's <code>:colour[text]</code> markdown</td></tr>
+  <tr><td>Missed-word retry</td><td><code>start_round(ss.missed)</code></td><td>Reuses the same function with a smaller list — no duplicate logic needed</td></tr>
+</table>
+
+
+<h1>12. How IBM Bob Was Used</h1>
+<p>This project was built entirely through natural-language conversation with IBM Bob:</p>
+<ol>
+  <li><strong>Initial creation:</strong> Prompted to build a Streamlit flashcard app with 20 words, show/hide answer, next/prev, score counter, add-word form, session_state, and JSON saving.</li>
+  <li><strong>Arcade redesign:</strong> Prompted to apply a dark neon arcade CSS theme with XP, streak, HUD, and coloured buttons.</li>
+  <li><strong>Major upgrade:</strong> Provided a 660-line upgrade (79 words, quiz mode, filters, stats page, progress.json) — Bob previewed it and offered to install it.</li>
+  <li><strong>Simplification:</strong> User replaced with a clean 99-line simple version — Bob updated all documentation to match.</li>
+  <li><strong>Documentation:</strong> Prompted for a flowchart, full project documentation, and ZIP packaging.</li>
+</ol>
+<div class="callout green">
+  <strong>Total manual code written by the student: 0 lines.</strong> All code and documentation
+  was produced through conversation with IBM Bob.
+</div>
+
+
+<h1>13. GitHub Repository Setup</h1>
+<div class="callout yellow">
+  <strong>To publish your repository:</strong><br /><br />
+  1. Go to <a href="https://github.com/new">github.com/new</a>, name it <code>wort-quest</code>, set Public<br />
+  2. In your project folder run:
+  <pre style="margin-top:.5rem"><code>git init
+git add app.py requirements.txt EXPLANATION.md
+git commit -m "Wort Quest — built with IBM Bob"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/wort-quest.git
+git push -u origin main</code></pre>
+  3. Submit: <code>https://github.com/YOUR_USERNAME/wort-quest</code>
+</div>
+
+
+<h1>14. Creating the ZIP File</h1>
+<p>Run this in PowerShell from your project folder:</p>
+<pre><code>$src = "$env:USERPROFILE\OneDrive\Documents\german-flashcards"
+$zip = "$env:USERPROFILE\OneDrive\Documents\wort-quest-ibmbob.zip"
+Compress-Archive -Path "$src\app.py","$src\requirements.txt","$src\EXPLANATION.md" `
+  -DestinationPath $zip -Force
+Write-Host "Done → $zip"</code></pre>
+<p>The ZIP will contain <code>app.py</code>, <code>requirements.txt</code>, and <code>EXPLANATION.md</code> — everything needed to run the project on any machine.</p>
+
+<hr />
+<div class="footer">
+  Wort Quest · Simple Version · IBM Bob Individual Project · Python + Streamlit · December 2026<br />
+  Generated entirely with IBM Bob · Made with IBM Bob
+</div>
+</div>
+</body>
+</html>
