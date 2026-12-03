@@ -16,7 +16,7 @@ no HTML files — just Python and Streamlit.
 
 ```
 german-flashcards/
-├── app.py            ← the whole application (~660 lines)
+├── app.py            ← the whole application 
 ├── requirements.txt  ← pip dependency: streamlit
 ├── EXPLANATION.md    ← this file
 ├── words.json        ← auto-created when you add your first custom word
@@ -34,20 +34,20 @@ must survive (XP, streak, card index, word list, quiz state) is stored in
 
 | Section | Lines | What it does |
 |---------|-------|--------------|
-| **§1 — Settings** | 21–37 | Constants: `LEVELS`, `CATEGORIES`, `XP_PER_LEVEL`, `TITLES`, `PRAISE`, `ENCOURAGE`, file paths for `words.json` and `progress.json`. |
-| **§2 — `_RAW_WORDS` / `make_word` / `STARTER_WORDS`** | 39–216 | 74 built-in A2/B1 words as 7-tuples `(article, german, english, level, category, example_de, example_en)`. `make_word()` converts each tuple into a dict and adds a computed `key` field. `STARTER_WORDS` is the final list. |
-| **§3 — `load_json` / `save_json` / `clean_user_word` / `save_user_words` / `save_progress`** | 219–253 | Helpers to read and write `words.json` and `progress.json`. `clean_user_word` validates a saved word and fills in defaults. Both save functions silently ignore OS errors so the app keeps running even if writing fails. |
-| **§4 — `init_state()`** | 255–279 | Called once per browser tab. Loads `words.json` into `ss.user_words` and `progress.json` into `ss.progress`, then sets all remaining session state keys to their defaults using `ss.setdefault()`. |
-| **§5 — Word / deck helpers** | 282–347 | `all_words()` merges starter + user words. `find_word(key)` looks up a word by its key. `is_weak(key)` returns True if wrong ≥ right for that word. `get_deck()` applies sidebar filters and optional shuffle. `german_to_english()` reads the direction toggle. `de_md()` renders a word with a coloured article. `front_md()` / `back_md()` / `back_plain()` return the correct side depending on direction. `totals()` sums all right/wrong counts from progress. |
-| **§6 — Scoring / navigation callbacks** | 350–446 | `record(key, correct)` updates XP (+10, +5 bonus after streak ≥ 3), streak, best streak, and per-word stats, then saves `progress.json`. `move(step)` advances or rewinds the card index and clears the answer. `reveal_answer()` sets `show_answer = True`. `answer_card(correct)` calls `record` + picks a praise/encourage message + calls `move`. `reshuffle()` randomises the deck. `new_question()` picks a quiz word (hard words biased 50%) and 3 distractors. `answer_quiz(key)` records a quiz answer. `delete_user_word(key)` removes a word and saves. `reset_progress()` zeroes all stats and saves. |
-| **§7 — Page setup** | 449–450 | `st.set_page_config` — must be the first Streamlit call. Sets browser tab title and icon. |
-| **§8 — Start** | 452–454 | Calls `init_state()` and aliases `st.session_state` as `ss` for brevity. |
-| **§9 — Sidebar** | 456–464 | Direction radio, Level multiselect, Category multiselect, hard-words checkbox, shuffle checkbox, Reshuffle button, word count caption. All widget values are stored directly in session state via `key=` arguments. |
-| **§10 — Header and scoreboard** | 466–487 | Title + caption. Computes `player_level`, `xp_in_level`, `accuracy` from `ss.progress`. Shows four `st.metric` columns (Level, XP, Streak, Accuracy) and a progress bar to the next level. Creates the four tabs. |
-| **§11 — `render_flashcards()`** | 490–533 | Called inside `tab_cards`. Shows a progress bar for deck position, a bordered card with the front word (and answer + example when revealed), a feedback line, and three navigation buttons. After reveal: adds "I Knew It" and "I Didn't Know It" score buttons. |
-| **§12 — `render_quiz()`** | 536–575 | Called inside `tab_quiz`. Calls `new_question()` if needed. Shows the question word in a bordered card, four option buttons (disabled after answering), a success/error result, the example sentence, and a "Next question" button. |
-| **§13 — Words tab** | 578–625 | An `st.expander` containing the add-word form (article, German, English, Level, Category, two optional example fields). Below it: a "Your words" list with a 🗑 delete button per row, then a searchable `st.dataframe` of all words. |
-| **§14 — Stats tab** | 628–659 | Four metrics (Level, Total XP, Best streak, Mastered count). Answers summary line. Top-5 hardest words. A guarded Reset section — the button is disabled until a confirmation checkbox is ticked. |
+| **1 — Settings** | 21–37 | Constants: `LEVELS`, `CATEGORIES`, `XP_PER_LEVEL`, `TITLES`, `PRAISE`, `ENCOURAGE`, file paths for `words.json` and `progress.json`. |
+| **2 — `_RAW_WORDS` / `make_word` / `STARTER_WORDS`** | 39–216 | 74 built-in A2/B1 words as 7-tuples `(article, german, english, level, category, example_de, example_en)`. `make_word()` converts each tuple into a dict and adds a computed `key` field. `STARTER_WORDS` is the final list. |
+| **3 — `load_json` / `save_json` / `clean_user_word` / `save_user_words` / `save_progress`** | 219–253 | Helpers to read and write `words.json` and `progress.json`. `clean_user_word` validates a saved word and fills in defaults. Both save functions silently ignore OS errors so the app keeps running even if writing fails. |
+| **4 — `init_state()`** | 255–279 | Called once per browser tab. Loads `words.json` into `ss.user_words` and `progress.json` into `ss.progress`, then sets all remaining session state keys to their defaults using `ss.setdefault()`. |
+| **5 — Word / deck helpers** | 282–347 | `all_words()` merges starter + user words. `find_word(key)` looks up a word by its key. `is_weak(key)` returns True if wrong ≥ right for that word. `get_deck()` applies sidebar filters and optional shuffle. `german_to_english()` reads the direction toggle. `de_md()` renders a word with a coloured article. `front_md()` / `back_md()` / `back_plain()` return the correct side depending on direction. `totals()` sums all right/wrong counts from progress. |
+| **6 — Scoring / navigation callbacks** | 350–446 | `record(key, correct)` updates XP (+10, +5 bonus after streak ≥ 3), streak, best streak, and per-word stats, then saves `progress.json`. `move(step)` advances or rewinds the card index and clears the answer. `reveal_answer()` sets `show_answer = True`. `answer_card(correct)` calls `record` + picks a praise/encourage message + calls `move`. `reshuffle()` randomises the deck. `new_question()` picks a quiz word (hard words biased 50%) and 3 distractors. `answer_quiz(key)` records a quiz answer. `delete_user_word(key)` removes a word and saves. `reset_progress()` zeroes all stats and saves. |
+| **7 — Page setup** | 449–450 | `st.set_page_config` — must be the first Streamlit call. Sets browser tab title and icon. |
+| **8 — Start** | 452–454 | Calls `init_state()` and aliases `st.session_state` as `ss` for brevity. |
+| **9 — Sidebar** | 456–464 | Direction radio, Level multiselect, Category multiselect, hard-words checkbox, shuffle checkbox, Reshuffle button, word count caption. All widget values are stored directly in session state via `key=` arguments. |
+| **10 — Header and scoreboard** | 466–487 | Title + caption. Computes `player_level`, `xp_in_level`, `accuracy` from `ss.progress`. Shows four `st.metric` columns (Level, XP, Streak, Accuracy) and a progress bar to the next level. Creates the four tabs. |
+| **11 — `render_flashcards()`** | 490–533 | Called inside `tab_cards`. Shows a progress bar for deck position, a bordered card with the front word (and answer + example when revealed), a feedback line, and three navigation buttons. After reveal: adds "I Knew It" and "I Didn't Know It" score buttons. |
+| **12 — `render_quiz()`** | 536–575 | Called inside `tab_quiz`. Calls `new_question()` if needed. Shows the question word in a bordered card, four option buttons (disabled after answering), a success/error result, the example sentence, and a "Next question" button. |
+| **13 — Words tab** | 578–625 | An `st.expander` containing the add-word form (article, German, English, Level, Category, two optional example fields). Below it: a "Your words" list with a 🗑 delete button per row, then a searchable `st.dataframe` of all words. |
+| **14 — Stats tab** | 628–659 | Four metrics (Level, Total XP, Best streak, Mastered count). Answers summary line. Top-5 hardest words. A guarded Reset section — the button is disabled until a confirmation checkbox is ticked. |
 
 ---
 
